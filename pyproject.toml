@@ -1,6 +1,6 @@
 [project]
 name = "tkinterex"
-version = "1.2.2"
+version = "1.2.3"
 description = "A package that adds extension features to tkinter"
 readme = "README_pypi.md"
 authors = [{ name = "fangface" }]
@@ -13,6 +13,7 @@ keywords = ["tkinter", "ui"]
 Homepage = "https://github.com/fangface-hub/tkinterex"
 Repository = "https://github.com/fangface-hub/tkinterex"
 Issues = "https://github.com/fangface-hub/tkinterex/issues"
+Documentation = "https://fangface-hub.github.io/tkinterex/"
 
 [build-system]
 requires = ["hatchling"]
@@ -23,6 +24,7 @@ packages = ["src/tkinterex"]
 
 [dependency-groups]
 dev = ["pytest>=8.0", "coverage>=7.0"]
+docs = ["sphinx>=7.4.7"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
