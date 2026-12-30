@@ -24,6 +24,29 @@ uv run coverage run -m pytest
 uv run coverage report
 ```
 
+## API Documentation
+
+The API documentation is generated from docstrings with Sphinx and published
+to [GitHub Pages](https://fangface-hub.github.io/tkinterex/). It includes HTML
+and PDF versions.
+
+To build the documentation locally, install the documentation dependencies and
+the system LaTeX packages used to create the PDF:
+
+```bash
+uv sync --group docs
+sudo apt-get install -y \
+  python3-tk latexmk texlive-latex-recommended texlive-latex-extra \
+  texlive-fonts-recommended texlive-plain-generic
+bash docs/build.sh
+```
+
+On Windows, run `.\docs\build.ps1` after installing `uv` and `latexmk`.
+
+The output is written to `docs/_build/html`, including `tkinterex.pdf`. The
+`API documentation` workflow builds and publishes the docs when a release is
+published, or when run manually from the Actions tab.
+
 ## Project Structure
 
 ```text
@@ -32,6 +55,7 @@ src/
     __init__.py       # Public API
     tkinterex.py      # Implementation
 tests/                # Test files
+docs/                 # Sphinx API documentation
 pyproject.toml        # Project metadata and tool config
 README.md             # This file (developer notes)
 README_pypi.md        # User-facing documentation published to PyPI
